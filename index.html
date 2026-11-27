@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Molinos &amp; Refacciones Industriales</title>
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --steel: #1D4E89;
+      --steel-light: #EBF2F9;
+      --white: #FFFFFF;
+      --slate: #475569;
+      --slate-dark: #1E293B;
+      --border: #CBD5E1;
+      --bg-soft: #F8FAFC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--white);
+      color: var(--slate-dark);
+      line-height: 1.6;
+    }
+
+    /* Navegación superior */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--navy);
+      color: var(--white);
+      border-bottom: 3px solid var(--steel);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      background-color: var(--white);
+      border-radius: 6px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--white);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #CBD5E1;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #93C5FD;
+      border-bottom-color: #93C5FD;
+    }
+
+    /* Hero / Bienvenida */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--steel) 100%);
+      color: var(--white);
+      padding: 3.5rem 1.25rem;
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.04em;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      max-width: 820px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #E2E8F0;
+      max-width: 780px;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--white);
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.75rem 1.4rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--steel-light);
+      transform: translateY(-1px);
+    }
+
+    /* Secciones generales */
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3.25rem 1.25rem;
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+      border-left: 4px solid var(--steel);
+      padding-left: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      color: var(--slate);
+      font-size: 0.98rem;
+    }
+
+    /* Misión y Visión */
+    .mv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .mv-card {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 1.6rem;
+    }
+
+    .mv-card h3 {
+      color: var(--navy);
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .mv-card p {
+      color: var(--slate);
+      font-size: 0.96rem;
+    }
+
+    /* Catálogo y Refacciones */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(11, 31, 58, 0.04);
+    }
+
+    .card-photo {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 0.9rem;
+      border: 1px solid #E2E8F0;
+      background-color: var(--bg-soft);
+    }
+
+    .card-photos-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .card-photos-pair .card-photo {
+      height: 155px;
+      margin-bottom: 0;
+    }
+
+    .card-num {
+      display: inline-block;
+      background-color: var(--steel-light);
+      color: var(--steel);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-summary {
+      color: var(--slate-dark);
+      font-size: 0.94rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-list {
+      list-style: disc;
+      padding-left: 1.2rem;
+      color: var(--slate);
+      font-size: 0.89rem;
+    }
+
+    .card-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Contacto */
+    .contact-box {
+      background-color: var(--navy);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 2.25rem 1.75rem;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: 1.65rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .contact-box p {
+      color: #E2E8F0;
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+      font-size: 0.98rem;
+    }
+
+    .email-badge {
+      display: inline-block;
+      background-color: var(--steel);
+      color: var(--white);
+      font-weight: 700;
+      padding: 0.7rem 1.35rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .email-badge:hover {
+      background-color: #2563EB;
+    }
+
+    footer {
+      background-color: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--slate);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <img src="Logo Molinos &amp; Refacciones.jpg" alt="Logo Molinos y Refacciones Industriales" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">Molinos &amp; Refacciones Industriales</span>
+          <span class="brand-sub">Maquinaria de proceso y componentes con alcance nacional</span>
+        </div>
+      </div>
+      <nav aria-label="Navegación principal">
+        <a href="#identidad">Misión y Visión</a>
+        <a href="#equipos">Equipos (12)</a>
+        <a href="#refacciones">Refacciones (6)</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-inner">
+      <span class="hero-tag">ATENCIÓN Y SUMINISTRO A NIVEL NACIONAL</span>
+      <h1>Soluciones industriales confiables en molienda, mezclado, tostado y refacciones</h1>
+      <p>
+        Acompañamos a cada cliente con asesoría honesta, empatía y equipos pensados para responder
+        a las necesidades reales de su operación, con un canal de atención unificado para todo nuestro equipo.
+      </p>
+      <a href="#equipos" class="btn-primary">Explorar catálogo de equipos</a>
+    </div>
+  </section>
+
+  <section id="identidad">
+    <div class="section-header">
+      <h2>Misión y Visión</h2>
+      <p>Los principios que guían nuestro trabajo cotidiano y nuestra relación con cada cliente.</p>
+    </div>
+    <div class="mv-grid">
+      <article class="mv-card">
+        <h3>Misión</h3>
+        <p>
+          Proveer maquinaria industrial y refacciones de alto desempeño con asesoría clara, honesta y empática,
+          ayudando a cada planta a operar de forma continua, segura y eficiente en todo el país.
+        </p>
+      </article>
+      <article class="mv-card">
+        <h3>Visión</h3>
+        <p>
+          Consolidarnos como un referente nacional de confianza en equipos de procesamiento y suministro de
+          refacciones, reconocidos por nuestro trato cercano, seriedad técnica y respaldo constante.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section id="equipos">
+    <div class="section-header">
+      <h2>Catálogo de Equipos</h2>
+      <p>Doce líneas de maquinaria industrial configurables según el proceso y requerimiento de cada cliente.</p>
+    </div>
+
+    <div class="catalog-grid">
+      <article class="card">
+        <div>
+          <div class="card-photos-pair">
+            <img src="MOLINO K-20.jpg" alt="Molino Pulverizador K-20" class="card-photo" />
+            <img src="MOLINO K-40.jpg" alt="Molino Pulverizador K-40" class="card-photo" />
+          </div>
+          <span class="card-num">EQUIPO #1</span>
+          <h3>Molinos Pulverizadores (K-10, K-20, K-30 y K-40)</h3>
+          <p class="card-summary">Equipos de pulverización disponibles en modelos K-10, K-20, K-30 y K-40 para distintos volúmenes de producción.</p>
+          <ul class="card-list">
+            <li>Configuraciones adaptadas a molienda fina y reducción de partícula.</li>
+            <li>Diseño robusto para operación continua en planta.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <img src="MOLINO COLOIDAL DE MUELAS.jpg" alt="Molino Coloidal de Muelas de Acero" class="card-photo" />
+          <span class="card-num">EQUIPO #2</span>
+          <h3>Molino Coloidal de Muelas de Acero</h3>
+          <p class="card-summary">Diseñado para molienda fina, dispersión y homogeneización mediante muelas de acero.</p>
+          <ul class="card-list">
+            <li>Ideal para mezclas estables y reducción uniforme de tamaño.</li>
+            <li>Construcción orientada a limpieza práctica y durabilidad.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <img src="MOLINO COLOIDAL DE PIEDRAS.jpg" alt="Molino Coloidal de Piedras" class="card-photo" />
+          <span class="card-num">EQUIPO #3</span>
+          <h3>Molino Coloidal de Piedras</h3>
+          <p class="card-summary">Equipado con piedras abrasivas para refinación y homogenización de productos pastosos, emulsiones o suspensiones.</p>
+          <ul class="card-list">
+            <li>Favorece texturas finas y consistentes.</li>
+            <li>Adecuado para procesos alimenticios y afines.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <img src="MOLINO MENOTTI.jpg" alt="Molino de Martillos Menotti" class="card-photo" />
+          <span class="card-num">EQUIPO #4</span>
+          <h3>Molino de Martillos (Menotti)</h3>
+          <p class="card-summary">Equipo de impacto para trituración y molienda de diversos materiales secos y granos.</p>
+          <ul class="card-list">
+            <li>Alta capacidad de desbaste y rendimiento constante.</li>
+            <li>Estructura resistente para trabajo industrial exigente.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <img src="MOLINO DE CAFÉ.jpg" alt="Molino de Café" class="card-photo" />
+          <span class="card-num">EQUIPO #5</span>
+          <h3>Molino de Café</h3>
+          <p class="card-summary">Orientado a la molienda de café con control de granulometría para distintas preparaciones.</p>
+          <ul class="card-list">
+            <li>Molienda uniforme que cuida el aroma y perfil del grano.</li>
+            <li>Operación práctica y de fácil mantenimiento.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-photos-pair">
+            <img src="MEZCLADORA HORIZONTAL 1.jpg" alt="Mezcladora Horizontal modelo 1" class="card-photo" />
+            <img src="MEZCLADORA HORIZONTAL 2.jpg" alt="Mezcladora Horizontal modelo 2" class="card-photo" />
+          </div>
+          <span class="card-num">EQUIPO #6</span>
+          <h3>Mezcladora Horizontal (o de Tina)</h3>
+          <p class="card-summary">Trabaja productos secos, húmedos, líquidos o pastosos en acero al carbón o acero inoxidable, de 5 L hasta 4,000 L.</p>
+          <ul class="card-list">
+            <li>Sistemas de listones (ribbon blender), volteadores centrales o paletas.</li>
+            <li>Sellos sanitarios grado alimenticio; descarga volcable o válvula mariposa.</li>
+            <li>Opcionales: sinfín lateral, chopper, aspersión de líquidos y rejilla.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <img src="MEZCLADORA DE PANTALON.jpg" alt="Mezcladora de Pantalón Tipo V" class="card-photo" />
+          <span class="card-num">EQUIPO #7</span>
+          <h3>Mezcladora de Pantalón (Tipo “V”)</h3>
+          <p class="card-summary">Diseñada para mezclar productos en polvo de forma eficiente con 0 % de contaminación en el proceso.</p>
+          <ul class="card-list">
+            <li>Acero inoxidable tipo 304 o 316 en capacidades de 5 L a 1,500 L.</li>
+            <li>Cierre hermético antifugas e intensificador de mezclado opcional.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <img src="MEZCLADORA DOBLE CONO.jpg" alt="Mezcladora Doble Cono" class="card-photo" />
+          <span class="card-num">EQUIPO #8</span>
+          <h3>Mezcladora Doble Cono</h3>
+          <p class="card-summary">Especializada en el procesamiento uniforme y controlado de materiales en polvo con 0 % de contaminación.</p>
+          <ul class="card-list">
+            <li>Cuida la pureza del producto durante todo el ciclo.</li>
+            <li>Ideal para mezclas secas que requieren homogeneidad.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <img src="MEZCLADORA DOBLE SIGMA.jpg" alt="Mezcladora Doble Sigma" class="card-photo" />
+          <span class="card-num">EQUIPO #9</span>
+          <h3>Mezcladora Doble Sigma</h3>
+          <p class="card-summary">Fabricada en acero inoxidable 304 y 316 en zonas de contacto con acabado sanitario, de 5 L a 750 L.</p>
+          <ul class="card-list">
+            <li>Tina fija o volcable; la fija incluye extrusión lateral por gusano para figuras.</li>
+            <li>Chaqueta opcional de calentamiento o enfriamiento; gavilanes de una pieza y transmisión directa.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-photos-pair">
+            <img src="TOSTADOR DE CAFÉ, GRANOS Y SEMILLAS EN A.I..jpg" alt="Tostador de Café, Granos y Semillas en Acero Inoxidable" class="card-photo" />
+            <img src="TOSTADOR DE CAFÉ, GRANOS Y SEMILLAS, EN A.C..jpg" alt="Tostador de Café, Granos y Semillas en Acero al Carbón" class="card-photo" />
+          </div>
+          <span class="card-num">EQUIPO #10</span>
+          <h3>Tostador de Café, Granos y Semillas</h3>
+          <p class="card-summary">Disponible en acero inoxidable (A.I.) o acero al carbón (A.C.) con aislamiento de lana mineral, de 5 kg a 200 kg.</p>
+          <ul class="card-list">
+            <li>Para café, cacao, cacahuate, soya, semillas de limón, naranja, maíz, habas y más.</li>
+            <li>Calador, mirilla y termómetro para punto óptimo; extractor de calor inferior.</li>
+            <li>Calentamiento a gas y operación mecánica trifásica a 220 V.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <img src="BOMBO GRAGEADOR.jpg" alt="Bombo Grageador" class="card-photo" />
+          <span class="card-num">EQUIPO #11</span>
+          <h3>Bombo Grageador</h3>
+          <p class="card-summary">Fabricado en acero inoxidable tipo 304 o cobre, con bastidor forrado para prevenir accidentes y fácil limpieza.</p>
+          <ul class="card-list">
+            <li>Capacidades de 5 kg, 15 kg, 25 kg, 50 kg y 90 kg.</li>
+            <li>Configuraciones opcionales: versión volcable, con quemador y con barras deflectoras.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <img src="DESPULPADORA.jpg" alt="Despulpadora de Frutas" class="card-photo" />
+          <span class="card-num">EQUIPO #12</span>
+          <h3>Despulpadora de Frutas</h3>
+          <p class="card-summary">En acero inoxidable tipo 304 y dos tamaños para separar semillas, huesos, pieles, cáscaras, corazones y fibras.</p>
+          <ul class="card-list">
+            <li>Alto rendimiento de pulpa mediante operación de deshuesado.</li>
+            <li>En ciertos productos se recomienda precocido o escaldado a vapor para apoyar la conservación del color.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="refacciones">
+    <div class="section-header">
+      <h2>Módulo de Refacciones</h2>
+      <p>Seis componentes de repuesto en el orden acordado para mantener tus equipos en operación.</p>
+    </div>
+
+    <div class="catalog-grid">
+      <article class="card">
+        <div>
+          <img src="TURBINA DE INSERTOS.jpg" alt="Turbina de Insertos" class="card-photo" />
+          <span class="card-num">REFACCIÓN #1</span>
+          <h3>Turbina de Insertos</h3>
+          <p class="card-summary">Componente de alta resistencia diseñado para el impacto y desbaste eficiente de producto, con insertos intercambiables que facilitan el mantenimiento y la adaptación según el proceso.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <img src="TURBINA DENTADA.jpg" alt="Turbina Dentada" class="card-photo" />
+          <span class="card-num">REFACCIÓN #2</span>
+          <h3>Turbina Dentada</h3>
+          <p class="card-summary">Turbina con bordes dentados de precisión para favorecer la reducción de partícula y el flujo constante dentro de la cámara de molienda.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <img src="CORAZA DENTADA.jpg" alt="Coraza Dentada" class="card-photo" />
+          <span class="card-num">REFACCIÓN #3</span>
+          <h3>Coraza Dentada</h3>
+          <p class="card-summary">Elemento estacionario con dentado interior que trabaja en conjunto con el rotor para intensificar el corte, impacto y uniformidad del producto.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <img src="SISTEMA DE RAZANTE CON CRIBA.jpg" alt="Sistema de Razante con Criba" class="card-photo" />
+          <span class="card-num">REFACCIÓN #4</span>
+          <h3>Sistema de Razante con Criba</h3>
+          <p class="card-summary">Conjunto de razante y criba perforada para regular el paso y la granulometría final del material procesado, con fácil acceso para limpieza o cambio.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <img src="SISTEMA DE MUELAS PARA MCM.jpg" alt="Sistema de Muelas para MCM" class="card-photo" />
+          <span class="card-num">REFACCIÓN #5</span>
+          <h3>Sistema de Muelas para MCM</h3>
+          <p class="card-summary">Juego de muelas dentadas para molino coloidal de muelas, enfocado en procesos de microtriturado, dispersión y homogeneización con acabado sanitario.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <img src="JUEGO PIEDRAS DE CORINDON.jpg" alt="Juego Piedras de Corindón" class="card-photo" />
+          <span class="card-num">REFACCIÓN #6</span>
+          <h3>Juego Piedras de Corindón</h3>
+          <p class="card-summary">Par de piedras abrasivas de corindón en distintas granulometrías para molienda fina, refinación y homogeneización de pastas, emulsiones y suspensiones.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="contact-box">
+      <h2>Atención y Cotizaciones</h2>
+      <p>
+        Para solicitar información técnica, capacidades o cotizaciones de equipos y refacciones en todo el país,
+        escríbenos a nuestro correo oficial compartido:
+      </p>
+      <a href="mailto:ventasequiposindustrialesai@gmail.com" class="email-badge">
+        ventasequiposindustrialesai@gmail.com
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    Molinos &amp; Refacciones Industriales &mdash; Contacto oficial: ventasequiposindustrialesai@gmail.com
+  </footer>
+
+</body>
+</html>
